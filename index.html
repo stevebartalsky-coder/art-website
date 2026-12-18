@@ -1,10 +1,350 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Art Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erin Hunt | Surrealist Figurative Expressionism</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #b8893c 0%, #e7c982 35%, #cfa04e 68%, #f2d99b 100%);
+      background-attachment: fixed;
+      color: #1c1611;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Block mobile press-and-hold saving and selection on all artwork */
+    img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Business Card Front Hero Banner */
+    .hero-card {
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(28, 18, 8, 0.25);
+    }
+
+    .hero-artwork {
+      width: 100%;
+      height: clamp(240px, 38vw, 440px);
+      overflow: hidden;
+      background: #9c3b14;
+    }
+
+    .hero-artwork img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 82%;
+      transform: scale(1.22);
+      display: block;
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 20px 40px;
+      background: linear-gradient(115deg, #b6873b 0%, #ebd08b 45%, #c79846 72%, #f1d99c 100%);
+      border-top: 1px solid rgba(255, 248, 225, 0.45);
+      border-bottom: 1px solid rgba(28, 22, 17, 0.22);
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: normal;
+      letter-spacing: 0.1em;
+      color: #140f0b;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: clamp(0.8rem, 1.9vw, 1.05rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a2c17;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px 70px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    }
+
+    .art-card {
+      background: rgba(255, 248, 232, 0.22);
+      padding: 14px;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(28, 18, 8, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(28, 18, 8, 0.32);
+    }
+
+    .art-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 20px 60px;
+      border-top: 1px solid rgba(28, 22, 17, 0.18);
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+    }
+
+    footer a {
+      color: #140f0b;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(20, 15, 11, 0.45);
+      padding-bottom: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+
+    /* Fullscreen Zoomable Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 11, 8, 0.94);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+      border-radius: 2px;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      cursor: zoom-in;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 26px;
+      background: rgba(255, 248, 232, 0.14);
+      color: #f5e6c8;
+      border: 1px solid rgba(245, 230, 200, 0.35);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 1002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 248, 232, 0.28);
+    }
+
+    .lightbox-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(245, 230, 200, 0.75);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      z-index: 1002;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px;">
-  <h1>Welcome to My Art Portfolio</h1>
-  <p>Original paintings and artwork coming soon.</p>
+<body>
+
+  <div class="hero-card">
+    <div class="hero-artwork">
+      <img src="images/selfportrait.jpg" alt="Detail from Self Portrait by Erin Hunt" draggable="false">
+    </div>
+    <header>
+      <h1>Erin Hunt</h1>
+      <p class="subtitle">Surrealist Figurative Expressionism</p>
+    </header>
+  </div>
+
+  <main>
+    <div class="gallery">
+      <!-- Top Row: Snail, Heron, Shiva -->
+      <div class="art-card" onclick="openLightbox('images/discosnail.jpg')">
+        <img src="images/discosnail.jpg" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+      <div class="art-card" onclick="openLightbox('images/heron.jpg')">
+        <img src="images/heron.jpg" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+      <div class="art-card" onclick="openLightbox('images/shiva.jpg')">
+        <img src="images/shiva.jpg" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+
+      <!-- Bottom Row: Self Portrait, Snake, Parrot -->
+      <div class="art-card" onclick="openLightbox('images/selfportrait.jpg')">
+        <img src="images/selfportrait.jpg" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+      <div class="art-card" onclick="openLightbox('images/snake.jpg')">
+        <img src="images/snake.jpg" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+      <div class="art-card" onclick="openLightbox('images/parrots.JPG')">
+        <img src="images/parrots.JPG" alt="Artwork by Erin Hunt" draggable="false">
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Email: <a href="mailto:erinmhuntart@gmail.com">erinmhuntart@gmail.com</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close viewer">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged artwork" draggable="false">
+    <div class="lightbox-hint">Scroll to zoom &bull; Drag to move &bull; Click outside or &times; to close</div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Block right-click menu and dragging on all images
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+
+    function updateTransform() {
+      lightboxImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      lightboxImg.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
+    }
+
+    function openLightbox(src) {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      updateTransform();
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Zoom with scroll wheel
+    lightbox.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      const zoomStep = 0.25;
+      if (e.deltaY < 0) {
+        scale = Math.min(scale + zoomStep, 4);
+      } else {
+        scale = Math.max(scale - zoomStep, 1);
+      }
+      if (scale === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      updateTransform();
+    }, { passive: false });
+
+    // Drag to pan when zoomed in
+    lightboxImg.addEventListener('mousedown', function(e) {
+      if (scale > 1) {
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+        lightboxImg.style.transition = 'none';
+        updateTransform();
+      }
+    });
+
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (isDragging) {
+        isDragging = false;
+        lightboxImg.style.transition = 'transform 0.08s ease-out';
+        updateTransform();
+      }
+    });
+
+    // Close when clicking dark backdrop (not the image)
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    // Close with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  </script>
+
 </body>
 </html>
