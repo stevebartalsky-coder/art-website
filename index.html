@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Erin Hunt | Surrealist Figurative Expressionism</title>
+  <link rel="preload" as="image" href="images/selfportrait.jpg" fetchpriority="high">
   <style>
     * {
       box-sizing: border-box;
@@ -25,6 +26,16 @@
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
+    }
+
+    /* Smooth fade-in once each painting finishes loading */
+    .fade-img {
+      opacity: 0;
+      transition: opacity 0.45s ease-in-out;
+    }
+
+    .fade-img.loaded {
+      opacity: 1;
     }
 
     /* Business Card Front Hero Banner */
@@ -202,7 +213,7 @@
 
   <div class="hero-card">
     <div class="hero-artwork">
-      <img src="images/selfportrait.jpg" alt="Detail from Self Portrait by Erin Hunt" draggable="false">
+      <img class="fade-img" src="images/selfportrait.jpg" alt="Detail from Self Portrait by Erin Hunt" draggable="false" fetchpriority="high" decoding="async">
     </div>
     <header>
       <h1>Erin Hunt</h1>
@@ -214,24 +225,24 @@
     <div class="gallery">
       <!-- Top Row: Snail, Heron, Shiva -->
       <div class="art-card" onclick="openLightbox('images/discosnail.jpg')">
-        <img src="images/discosnail.jpg" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/discosnail.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
       </div>
       <div class="art-card" onclick="openLightbox('images/heron.jpg')">
-        <img src="images/heron.jpg" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/heron.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
       </div>
       <div class="art-card" onclick="openLightbox('images/shiva.jpg')">
-        <img src="images/shiva.jpg" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/shiva.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
       </div>
 
-      <!-- Bottom Row: Self Portrait, Snake, Parrot -->
+      <!-- Bottom Row: Self Portrait, Snake, Parrot (lazy-loaded so top row loads first) -->
       <div class="art-card" onclick="openLightbox('images/selfportrait.jpg')">
-        <img src="images/selfportrait.jpg" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/selfportrait.jpg" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
       </div>
       <div class="art-card" onclick="openLightbox('images/snake.jpg')">
-        <img src="images/snake.jpg" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/snake.jpg" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
       </div>
       <div class="art-card" onclick="openLightbox('images/parrots.JPG')">
-        <img src="images/parrots.JPG" alt="Artwork by Erin Hunt" draggable="false">
+        <img class="fade-img" src="images/parrots.JPG" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
       </div>
     </div>
   </main>
@@ -255,6 +266,17 @@
     let isDragging = false;
     let startX = 0;
     let startY = 0;
+
+    // Fade in each artwork image smoothly once loaded
+    document.querySelectorAll('.fade-img').forEach(function(img) {
+      if (img.complete) {
+        img.classList.add('loaded');
+      } else {
+        img.addEventListener('load', function() {
+          img.classList.add('loaded');
+        });
+      }
+    });
 
     // Block right-click menu and dragging on all images
     document.addEventListener('contextmenu', function(e) {
@@ -333,18 +355,12 @@
 
     // Close when clicking dark backdrop (not the image)
     lightbox.addEventListener('click', function(e) {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    // Close with Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-      }
-    });
-  </script>
-
-</body>
-</html>
+      if (e.target === lightbox) {closeLightbox();
+}
+});
+// Close with Escape key
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+closeLightbox();
+}
+});
