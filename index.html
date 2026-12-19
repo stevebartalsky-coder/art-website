@@ -21,14 +21,12 @@
       line-height: 1.6;
     }
 
-    /* Block mobile press-and-hold saving and selection on all artwork */
     img {
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
     }
 
-    /* Business Card Front Hero Banner */
     .hero-card {
       width: 100%;
       box-shadow: 0 10px 30px rgba(28, 18, 8, 0.25);
@@ -124,6 +122,10 @@
       font-size: 1.15rem;
     }
 
+    footer p {
+      margin-bottom: 24px;
+    }
+
     footer a {
       color: #140f0b;
       text-decoration: none;
@@ -136,7 +138,28 @@
       opacity: 0.7;
     }
 
-    /* Fullscreen Zoomable Lightbox */
+    .store-link {
+      display: inline-block;
+      padding: 14px 34px;
+      background-color: #1c1611;
+      color: #f2d99b;
+      border: 1px solid #1c1611;
+      border-radius: 3px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .store-link:hover {
+      background-color: transparent;
+      color: #140f0b;
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
     .lightbox {
       display: none;
       position: fixed;
@@ -213,7 +236,6 @@
 
   <main>
     <div class="gallery">
-      <!-- Top Row: Snail, Heron, Shiva -->
       <div class="art-card" onclick="openLightbox('images/discosnail.jpg')">
         <img src="images/discosnail.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
       </div>
@@ -223,8 +245,6 @@
       <div class="art-card" onclick="openLightbox('images/shiva.jpg')">
         <img src="images/shiva.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
       </div>
-
-      <!-- Bottom Row: Self Portrait, Snake, Parrot -->
       <div class="art-card" onclick="openLightbox('images/selfportrait.jpg')">
         <img src="images/selfportrait.jpg" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
       </div>
@@ -239,6 +259,7 @@
 
   <footer>
     <p>Email: <a href="mailto:erinmhuntart@gmail.com">erinmhuntart@gmail.com</a></p>
+    <a class="store-link" href="https://printful.me" target="_blank" rel="noopener noreferrer">Visit Online Store</a>
   </footer>
 
   <div class="lightbox" id="lightbox">
@@ -250,25 +271,10 @@
   <script>
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    let scale = 1;
-    let panX = 0;
-    let panY = 0;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
+    let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
 
-    // Block right-click menu and dragging on all images
-    document.addEventListener('contextmenu', function(e) {
-      if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener('dragstart', function(e) {
-      if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-      }
-    });
+    document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+    document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
     function updateTransform() {
       lightboxImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
@@ -276,9 +282,7 @@
     }
 
     function openLightbox(src) {
-      scale = 1;
-      panX = 0;
-      panY = 0;
+      scale = 1; panX = 0; panY = 0;
       updateTransform();
       lightboxImg.src = src;
       lightbox.classList.add('active');
@@ -290,24 +294,14 @@
       document.body.style.overflow = '';
     }
 
-    // Zoom with scroll wheel
-    lightbox.addEventListener('wheel', function(e) {
+    lightbox.addEventListener('wheel', e => {
       e.preventDefault();
-      const zoomStep = 0.25;
-      if (e.deltaY < 0) {
-        scale = Math.min(scale + zoomStep, 4);
-      } else {
-        scale = Math.max(scale - zoomStep, 1);
-      }
-      if (scale === 1) {
-        panX = 0;
-        panY = 0;
-      }
+      scale = e.deltaY < 0 ? Math.min(scale + 0.25, 4) : Math.max(scale - 0.25, 1);
+      if (scale === 1) { panX = 0; panY = 0; }
       updateTransform();
     }, { passive: false });
 
-    // Drag to pan when zoomed in
-    lightboxImg.addEventListener('mousedown', function(e) {
+    lightboxImg.addEventListener('mousedown', e => {
       if (scale > 1) {
         isDragging = true;
         startX = e.clientX - panX;
@@ -317,14 +311,14 @@
       }
     });
 
-    window.addEventListener('mousemove', function(e) {
+    window.addEventListener('mousemove', e => {
       if (!isDragging) return;
       panX = e.clientX - startX;
       panY = e.clientY - startY;
       updateTransform();
     });
 
-    window.addEventListener('mouseup', function() {
+    window.addEventListener('mouseup', () => {
       if (isDragging) {
         isDragging = false;
         lightboxImg.style.transition = 'transform 0.08s ease-out';
@@ -332,19 +326,8 @@
       }
     });
 
-    // Close when clicking dark backdrop (not the image)
-    lightbox.addEventListener('click', function(e) {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    // Close with Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-      }
-    });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
   </script>
 
 </body>
