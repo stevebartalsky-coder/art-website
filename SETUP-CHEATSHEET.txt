@@ -1,0 +1,32 @@
+================================================================
+ERIN HUNT FINE ART - WEBSITE & STORE CHEAT SHEET
+================================================================
+
+1. LIVE LINKS & ACCOUNTS
+- Main Website:      https://erinhuntfineart.com
+- GitHub Backup URL: https://github.io
+- Printful Store:    https://printful.me
+- GitHub Repo:       https://github.com
+- Domain Registrar:  Porkbun (erinhuntfineart.com)
+
+2. PORKBUN DNS SETTINGS (FOR GITHUB PAGES)
+- Type A (Host blank): 185.199.108.153
+- Type A (Host blank): 185.199.109.153
+- Type A (Host blank): 185.199.110.153
+- Type A (Host blank): 185.199.111.153
+- Type CNAME (Host: www): stevebartalsky-coder.github.io
+
+3. HOW TO UPDATE THE WEBSITE LATER (GIT BASH)
+Step 1: cd ~/Desktop/art-website
+Step 2: git pull
+Step 3: Edit index.html or replace files in /images (keep web images ~2,500 px)
+Step 4: git add .
+Step 5: git commit -m "Describe your update"
+Step 6: git push
+
+4. PRINTFUL FINE ART PRINT SPECS
+- Product: Home & living > Wall art > Posters > Fine Art Matte Paper Poster (in)
+- File Format: Lossless PNG (RGB 8-bit, sRGB, under 200 MB)
+- Hidden Vertical Toggle: Check variant > Change print file > Product (top-left) > Vertical
+- Payouts: Billing > Quick Stores (monthly auto-payout after $25 delivered balance)
+================================================================
