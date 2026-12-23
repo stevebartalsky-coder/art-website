@@ -359,10 +359,18 @@
       if (e.touches.length === 0) {
         isTouchPanning = false;
         const now = Date.now();
-        if (now - lastTap < 350 && now - lastTap > 40 && scale > 1) {
+        if (now - lastTap < 350 && now - lastTap > 40) {
           e.preventDefault();
-          scale = 1; panX = 0; panY = 0;
-          lightboxImg.style.transition = 'transform 0.2s ease-out';
+          if (scale > 1) {
+            scale = 1; panX = 0; panY = 0;
+          } else {
+            const t = e.changedTouches[0];
+            const rect = lightboxImg.getBoundingClientRect();
+            scale = 6;
+            panX = ((rect.left + rect.width / 2) - t.clientX) * (scale - 1);
+            panY = ((rect.top + rect.height / 2) - t.clientY) * (scale - 1);
+          }
+          lightboxImg.style.transition = 'transform 0.25s ease-out';
           updateTransform();
         }
         lastTap = now;
