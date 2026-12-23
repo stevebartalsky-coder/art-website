@@ -113,6 +113,9 @@
       border-radius: 2px;
     }
 
+    .art-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 9px; padding: 0 2px; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(20, 15, 11, 0.74); }
+    .art-size { font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+
     footer {
       text-align: center;
       padding: 45px 20px 60px;
@@ -238,21 +241,27 @@
     <div class="gallery">
       <div class="art-card" onclick="openLightbox('images/discosnail.jpg')">
         <img src="images/discosnail.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
+        <div class="art-meta"><span>Original</span><span class="art-size">33&Prime; &times; 32&Prime;</span></div>
       </div>
       <div class="art-card" onclick="openLightbox('images/heron.jpg')">
         <img src="images/heron.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
+        <div class="art-meta"><span>Original</span><span class="art-size">30&Prime; &times; 48&Prime;</span></div>
       </div>
       <div class="art-card" onclick="openLightbox('images/shiva.jpg')">
         <img src="images/shiva.jpg" alt="Artwork by Erin Hunt" draggable="false" decoding="async">
+        <div class="art-meta"><span>Original</span><span class="art-size">34&Prime; &times; 38&Prime;</span></div>
       </div>
       <div class="art-card" onclick="openLightbox('images/selfportrait.jpg')">
         <img src="images/selfportrait.jpg" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
+        <div class="art-meta"><span>Original</span><span class="art-size">30&Prime; &times; 40&Prime;</span></div>
       </div>
       <div class="art-card" onclick="openLightbox('images/snake.jpg')">
         <img src="images/snake.jpg" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
+        <div class="art-meta"><span>Reproduction</span><span class="art-size">26&Prime; &times; 30&Prime;</span></div>
       </div>
       <div class="art-card" onclick="openLightbox('images/parrots.JPG')">
         <img src="images/parrots.JPG" alt="Artwork by Erin Hunt" draggable="false" loading="lazy" decoding="async">
+        <div class="art-meta"><span>Original</span><span class="art-size">30&Prime; &times; 40&Prime;</span></div>
       </div>
     </div>
   </main>
