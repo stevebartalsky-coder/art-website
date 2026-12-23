@@ -271,6 +271,7 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+    let lastTap = 0, pinchStartDist = 0, pinchStartScale = 1, pinchStartPanX = 0, pinchStartPanY = 0, pinchMidX = 0, pinchMidY = 0, isTouchPanning = false;
 
     document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
     document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
@@ -287,11 +288,10 @@
       lightboxImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
       lightboxImg.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
     }
-      lightboxImg.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
-    }
 
     function openLightbox(src) {
       scale = 1; panX = 0; panY = 0;
+      lightboxImg.style.transition = 'none';
       updateTransform();
       lightboxImg.src = src;
       lightbox.classList.add('active');
@@ -305,8 +305,7 @@
 
     lightbox.addEventListener('wheel', e => {
       e.preventDefault();
-      scale = e.deltaY < 0 ? Math.min(scale + 0.25, 4) : Math.max(scale - 0.25, 1);
-      if (scale === 1) { panX = 0; panY = 0; }
+      scale = e.deltaY < 0 ? Math.min(scale + 0.25, 6) : Math.max(scale - 0.25, 1);
       updateTransform();
     }, { passive: false });
 
@@ -335,7 +334,6 @@
       }
     });
 
-    let lastTap = 0, pinchStartDist = 0, pinchStartScale = 1, pinchStartPanX = 0, pinchStartPanY = 0, pinchMidX = 0, pinchMidY = 0, isTouchPanning = false;
     function getTouchDist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
     lightbox.addEventListener('touchstart', function(e) {
       if (e.target.classList.contains('lightbox-close')) return;
@@ -354,16 +352,15 @@
         startY = e.touches[0].clientY - panY;
       }
     }, { passive: false });
+
     lightbox.addEventListener('touchmove', function(e) {
       if (e.touches.length === 2 && pinchStartDist > 0) {
         e.preventDefault();
         const newScale = Math.min(Math.max(pinchStartScale * (getTouchDist(e.touches) / pinchStartDist), 1), 6);
         const ratio = newScale / pinchStartScale;
         scale = newScale;
-        if (scale === 1) { panX = 0; panY = 0; } else {
-          panX = pinchMidX - (pinchMidX - pinchStartPanX) * ratio;
-          panY = pinchMidY - (pinchMidY - pinchStartPanY) * ratio;
-        }
+        panX = pinchMidX - (pinchMidX - pinchStartPanX) * ratio;
+        panY = pinchMidY - (pinchMidY - pinchStartPanY) * ratio;
         updateTransform();
       } else if (e.touches.length === 1 && isTouchPanning && scale > 1) {
         e.preventDefault();
@@ -372,6 +369,7 @@
         updateTransform();
       }
     }, { passive: false });
+
     lightbox.addEventListener('touchend', function(e) {
       if (e.target.classList.contains('lightbox-close')) return;
       if (e.touches.length < 2) pinchStartDist = 0;
@@ -395,6 +393,7 @@
         lastTap = now;
       }
     });
+
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
   </script>
