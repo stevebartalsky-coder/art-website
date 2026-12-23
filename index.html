@@ -325,6 +325,7 @@
       }
     });
 
+    let lastTap = 0; lightboxImg.addEventListener('touchend', e => { const now = Date.now(); if (now - lastTap < 300 lightbox.addEventListener('click'lightbox.addEventListener('click' scale > 1) { e.preventDefault(); scale = 1; panX = 0; panY = 0; lightboxImg.style.transition = 'transform 0.2s ease-out'; updateTransform(); } lastTap = now; });
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
   </script>
