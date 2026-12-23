@@ -23,8 +23,8 @@
 
     img {
       -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
+      -webkit-user-select: none; touch-action: none;
+      user-select: none; touch-action: none;
     }
 
     .hero-card {
@@ -180,7 +180,7 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      user-select: none;
+      user-select: none; touch-action: none;
     }
 
     .lightbox.active {
@@ -194,7 +194,7 @@
       border-radius: 2px;
       transform-origin: center center;
       transition: transform 0.08s ease-out;
-      cursor: zoom-in;
+      cursor: zoom-in; touch-action: none;
     }
 
     .lightbox-close {
@@ -325,16 +325,48 @@
       }
     });
 
-    let lastTap = 0;
-    lightboxImg.addEventListener('touchend', function(e) {
-      const now = Date.now();
-      if (now - lastTap < 300) {
+    let lastTap = 0, pinchStartDist = 0, pinchStartScale = 1, isTouchPanning = false;
+    function getTouchDist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    lightbox.addEventListener('touchstart', function(e) {
+      if (e.target.classList.contains('lightbox-close')) return;
+      lightboxImg.style.transition = 'none';
+      if (e.touches.length === 2) {
+        isTouchPanning = false;
+        pinchStartDist = getTouchDist(e.touches);
+        pinchStartScale = scale;
+      } else if (e.touches.length === 1 && scale > 1) {
+        isTouchPanning = true;
+        startX = e.touches[0].clientX - panX;
+        startY = e.touches[0].clientY - panY;
+      }
+    }, { passive: false });
+    lightbox.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
         e.preventDefault();
-        scale = 1; panX = 0; panY = 0;
-        lightboxImg.style.transition = 'transform 0.2s ease-out';
+        scale = Math.min(Math.max(pinchStartScale * (getTouchDist(e.touches) / pinchStartDist), 1), 6);
+        if (scale === 1) { panX = 0; panY = 0; }
+        updateTransform();
+      } else if (e.touches.length === 1 && isTouchPanning && scale > 1) {
+        e.preventDefault();
+        panX = e.touches[0].clientX - startX;
+        panY = e.touches[0].clientY - startY;
         updateTransform();
       }
-      lastTap = now;
+    }, { passive: false });
+    lightbox.addEventListener('touchend', function(e) {
+      if (e.target.classList.contains('lightbox-close')) return;
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (e.touches.length === 0) {
+        isTouchPanning = false;
+        const now = Date.now();
+        if (now - lastTap < 350 && now - lastTap > 40 && scale > 1) {
+          e.preventDefault();
+          scale = 1; panX = 0; panY = 0;
+          lightboxImg.style.transition = 'transform 0.2s ease-out';
+          updateTransform();
+        }
+        lastTap = now;
+      }
     });
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
