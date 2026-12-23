@@ -325,7 +325,7 @@
       }
     });
 
-    let lastTap = 0, pinchStartDist = 0, pinchStartScale = 1, isTouchPanning = false;
+    let lastTap = 0, pinchStartDist = 0, pinchStartScale = 1, pinchStartPanX = 0, pinchStartPanY = 0, pinchMidX = 0, pinchMidY = 0, isTouchPanning = false;
     function getTouchDist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
     lightbox.addEventListener('touchstart', function(e) {
       if (e.target.classList.contains('lightbox-close')) return;
@@ -334,6 +334,10 @@
         isTouchPanning = false;
         pinchStartDist = getTouchDist(e.touches);
         pinchStartScale = scale;
+        pinchStartPanX = panX;
+        pinchStartPanY = panY;
+        pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - window.innerWidth / 2;
+        pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - window.innerHeight / 2;
       } else if (e.touches.length === 1 && scale > 1) {
         isTouchPanning = true;
         startX = e.touches[0].clientX - panX;
@@ -343,8 +347,13 @@
     lightbox.addEventListener('touchmove', function(e) {
       if (e.touches.length === 2 && pinchStartDist > 0) {
         e.preventDefault();
-        scale = Math.min(Math.max(pinchStartScale * (getTouchDist(e.touches) / pinchStartDist), 1), 6);
-        if (scale === 1) { panX = 0; panY = 0; }
+        const newScale = Math.min(Math.max(pinchStartScale * (getTouchDist(e.touches) / pinchStartDist), 1), 6);
+        const ratio = newScale / pinchStartScale;
+        scale = newScale;
+        if (scale === 1) { panX = 0; panY = 0; } else {
+          panX = pinchMidX - (pinchMidX - pinchStartPanX) * ratio;
+          panY = pinchMidY - (pinchMidY - pinchStartPanY) * ratio;
+        }
         updateTransform();
       } else if (e.touches.length === 1 && isTouchPanning && scale > 1) {
         e.preventDefault();
